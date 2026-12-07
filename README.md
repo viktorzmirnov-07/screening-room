@@ -25,6 +25,18 @@ npm.cmd ci --omit=dev --prefix publish
 
 The last step installs the browser helper's dependency into the publish directory. Install Microsoft Edge on the Windows machine if you want to use Rezka checks.
 
+## Install the quiet Windows launcher
+
+After publishing, run this once from the repository root as the Windows user who will open Screening Room.
+
+```powershell
+.\scripts\windows\Install-QuietLauncher.ps1 -PublishDirectory .\publish
+```
+
+Open **Screening Room** from Start. Its shortcut starts the app on demand and opens your browser after the server is ready. App Manager can start the same scheduled task, named `Screening Room`. Both launch the server in the background with no console window. The launcher stores its settings and `standalone.log` in `%LOCALAPPDATA%\ScreeningRoom\launcher`.
+
+For an existing library, pass `-DataDirectory "<library-directory>"`. If you use Tailscale Serve, pass your existing `-ProxyPort` and `-PrivateOrigin` from the setup below. To point this launcher at a later publish, rerun the installer with the new `-PublishDirectory`. It retains the library, port, and Tailscale settings you omit. If a different launcher already owns the name, the installer stops before modifying it. For a separate installation, choose a distinct `-TaskName`, `-LauncherDirectory`, `-Port`, and `-DataDirectory`.
+
 ## Run independently
 
 In the published directory, run `dotnet ScreeningRoom.dll` and open [Screening Room on this PC](http://127.0.0.1:8095/screening/). App Manager can launch the same app. Screening Room has no separate account and does not need a running manager. Its default listener is loopback only.
