@@ -14,6 +14,9 @@ public sealed class PreviewTests : IAsyncLifetime
     public async Task NestedRoutesAndAuthenticationUseThePreviewHost()
     {
         Assert.Contains("Synthetic Screening Room", await preview.Page("/screening/taste/tournament/"));
+        using var login = await preview.Client.GetAsync("/screening/");
+        Assert.Equal(HttpStatusCode.Unauthorized, login.StatusCode);
+        Assert.Contains($"href='http://127.0.0.1:{PreviewFixture.HubPort}/'", await login.Content.ReadAsStringAsync());
         Assert.Equal(HttpStatusCode.Unauthorized, (await preview.Api("recommendations", signed: false)).Code);
         Assert.Equal(HttpStatusCode.Forbidden, (await preview.Api("titles/quick-add", HttpMethod.Post, new { }, origin: null)).Code);
         Assert.Equal(HttpStatusCode.Forbidden, (await preview.Api("titles/quick-add", HttpMethod.Post, new { }, origin: "https://example.org")).Code);

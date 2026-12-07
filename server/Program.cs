@@ -11,7 +11,8 @@ var data = builder.Configuration["DataDir"] ?? (managed && File.Exists(Path.Comb
     ? root : Path.Combine(userData, managed ? "ScreeningRoom" : "ScreeningRoomPreview", "data"));
 var hubRoot = builder.Configuration["HubRoot"] ?? builder.Configuration["APP_MANAGER_DATA_DIR"] ??
     Path.Combine(userData, "AppManager");
-var access = new HostAccess(managed, hubRoot, port, builder.Configuration["APP_MANAGER_KEY_FILE"]);
+var access = new HostAccess(managed, hubRoot, port, builder.Configuration["APP_MANAGER_KEY_FILE"],
+    builder.Configuration.GetValue("APP_MANAGER_PORT", 8092));
 if (!managed && builder.Configuration["PreviewSource"] is { Length: > 0 } source)
     PreviewHost.Initialize(source, data);
 var room = new RoomDb(data);

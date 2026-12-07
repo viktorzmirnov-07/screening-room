@@ -47,7 +47,7 @@ internal static class PreviewHost
         return db;
     }
 
-    public static async Task Authenticate(HttpContext ctx, RequestDelegate next, string hubRoot)
+    public static async Task Authenticate(HttpContext ctx, RequestDelegate next, string hubRoot, int hubPort)
     {
         var req = ctx.Request;
         var host = req.Host;
@@ -69,7 +69,7 @@ internal static class PreviewHost
         else
         {
             ctx.Response.ContentType = "text/html; charset=utf-8";
-            await ctx.Response.WriteAsync("<!doctype html><meta charset=utf-8><title>Screening Room preview</title><body style='font:18px Segoe UI;background:#15171a;color:white;padding:4vw'><h1>Screening Room preview</h1><p>Sign in to App Manager, then reload this page.</p><a style='color:white' href='http://" + host.Host + ":8092/' target='_blank' rel='noopener'>Open App Manager</a>");
+            await ctx.Response.WriteAsync($"<!doctype html><meta charset=utf-8><title>Screening Room preview</title><body style='font:18px Segoe UI;background:#15171a;color:white;padding:4vw'><h1>Screening Room preview</h1><p>Sign in to App Manager, then reload this page.</p><a style='color:white' href='http://{host.Host}:{hubPort}/' target='_blank' rel='noopener'>Open App Manager</a>");
         }
     }
 }

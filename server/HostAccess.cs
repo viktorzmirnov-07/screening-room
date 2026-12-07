@@ -7,19 +7,24 @@ internal sealed class HostAccess
     readonly byte[]? hubKey;
     readonly string hubRoot;
     readonly int port;
+    readonly int hubPort;
     public bool IsPreview => hubKey is null;
 
-    public HostAccess(bool managed, string hubRoot, int port, string? keyFile)
+    public HostAccess(bool managed, string hubRoot, int port, string? keyFile, int hubPort)
     {
         this.hubRoot = hubRoot;
+        this.hubPort = hubPort;
         this.port = port;
         if (!managed) return;
         hubKey = Encoding.UTF8.GetBytes(File.ReadAllText(keyFile ?? Path.Combine(hubRoot, "internal.key")).Trim());
         if (hubKey.Length == 0) throw new InvalidDataException("App Manager's internal key is missing.");
     }
 
-    public bool LocalSetup(HttpRequest request) => IsPreview ||
-        request.Headers["X-Screening-Hub-Host"].ToString() is "127.0.0.1:8092" or "localhost:8092";
+    public bool LocalSetup(HttpRequest request)
+    {
+        var host = request.Headers["X-Screening-Hub-Host"].ToString();
+        return IsPreview || host == $"127.0.0.1:{hubPort}" || host == $"localhost:{hubPort}";
+    }
 
     public async Task Authenticate(HttpContext ctx, RequestDelegate next)
     {
@@ -32,7 +37,7 @@ internal sealed class HostAccess
         }
         if (hubKey is null)
         {
-            await PreviewHost.Authenticate(ctx, next, hubRoot);
+            await PreviewHost.Authenticate(ctx, next, hubRoot, hubPort);
             return;
         }
         var supplied = Encoding.UTF8.GetBytes(req.Headers["X-Hub-Internal-Key"].ToString());

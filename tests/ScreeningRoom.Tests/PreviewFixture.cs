@@ -13,6 +13,7 @@ namespace ScreeningRoom.Tests;
 public sealed class PreviewFixture : IAsyncLifetime
 {
     private const string Session = "screening-room-test-session";
+    public const int HubPort = 18092;
     private readonly string root = Directory.CreateTempSubdirectory("screening-tests-").FullName;
     private readonly Process child = new();
     private Task<string>? output;
@@ -82,6 +83,7 @@ public sealed class PreviewFixture : IAsyncLifetime
         }) child.StartInfo.ArgumentList.Add(arg);
         child.StartInfo.Environment.Remove("OPENAI_API_KEY");
         child.StartInfo.Environment.Remove("TMDB_READ_TOKEN");
+        child.StartInfo.Environment["APP_MANAGER_PORT"] = HubPort.ToString();
         started = child.Start();
         output = child.StandardOutput.ReadToEndAsync();
         errors = child.StandardError.ReadToEndAsync();
