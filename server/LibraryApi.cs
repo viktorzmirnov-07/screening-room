@@ -101,7 +101,7 @@ public static class LibraryApi
             throw Fail("Choose a release market.");
         if (body.ContainsKey("service"))
         {
-            if (!access.LocalSetup(request)) throw Fail("Open App Manager on this PC to change API credentials.", 403);
+            if (!access.LocalSetup(request)) throw Fail("Open Screening Room at 127.0.0.1 on this PC to change API credentials.", 403);
             var service = S(body, "service");
             if (service is not ("tmdb" or "openai") || body["token"] is not JsonValue v || !v.TryGetValue<string>(out var input)) throw Fail("Invalid connection.");
             var token = input.Trim();

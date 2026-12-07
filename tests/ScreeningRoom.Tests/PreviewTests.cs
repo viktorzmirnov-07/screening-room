@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Xunit;
 
@@ -11,13 +12,12 @@ public sealed class PreviewTests : IAsyncLifetime
     public Task DisposeAsync() => preview.DisposeAsync();
 
     [Fact]
-    public async Task NestedRoutesAndAuthenticationUseThePreviewHost()
+    public async Task StandaloneRoutesOpenWithoutCookiesAndWritesRequireSameOrigin()
     {
         Assert.Contains("Synthetic Screening Room", await preview.Page("/screening/taste/tournament/"));
-        using var login = await preview.Client.GetAsync("/screening/");
-        Assert.Equal(HttpStatusCode.Unauthorized, login.StatusCode);
-        Assert.Contains($"href='http://127.0.0.1:{PreviewFixture.HubPort}/'", await login.Content.ReadAsStringAsync());
-        Assert.Equal(HttpStatusCode.Unauthorized, (await preview.Api("recommendations", signed: false)).Code);
+        using var landing = await preview.Client.GetAsync("/");
+        Assert.Equal(HttpStatusCode.OK, landing.StatusCode);
+        Assert.Equal("/screening/", landing.RequestMessage!.RequestUri!.AbsolutePath);
         Assert.Equal(HttpStatusCode.Forbidden, (await preview.Api("titles/quick-add", HttpMethod.Post, new { }, origin: null)).Code);
         Assert.Equal(HttpStatusCode.Forbidden, (await preview.Api("titles/quick-add", HttpMethod.Post, new { }, origin: "https://example.org")).Code);
         Assert.Equal(HttpStatusCode.NotFound, (await preview.Api("absent")).Code);
@@ -26,6 +26,31 @@ public sealed class PreviewTests : IAsyncLifetime
         Assert.Equal(3, (int?)picks.Json?["history_count"]);
     }
 
+    [Fact]
+    public async Task PrivateProxySeparatesRemoteRequestsFromLocalCredentialSetup()
+    {
+        var remote = new Uri(preview.ProxyAddress, "/screening/api/");
+        async Task<HttpResponseMessage> Send(HttpMethod method, string path, string origin, object? body = null)
+        {
+            using var message = new HttpRequestMessage(method, new Uri(remote, path));
+            message.Headers.Host = new Uri(PreviewFixture.PrivateOrigin).Authority;
+            message.Headers.Add("Origin", origin);
+            message.Headers.Add("X-Screening-Hub-Host", preview.Client.BaseAddress!.Authority);
+            message.Headers.Add("X-Forwarded-Host", preview.Client.BaseAddress.Authority);
+            if (body != null) message.Content = JsonContent.Create(body);
+            return await preview.Client.SendAsync(message);
+        }
+        var state = await Send(HttpMethod.Get, "state", PreviewFixture.PrivateOrigin);
+        Assert.Equal(HttpStatusCode.OK, state.StatusCode);
+        Assert.False((await state.Content.ReadFromJsonAsync<JsonNode>())!["local_setup"]!.GetValue<bool>());
+        var credentials = await Send(HttpMethod.Post, "settings", PreviewFixture.PrivateOrigin, new { service = "openai", token = "" });
+        Assert.Equal(HttpStatusCode.Forbidden, credentials.StatusCode);
+        var allowed = await Send(HttpMethod.Post, "settings", PreviewFixture.PrivateOrigin, new { region = "GB" });
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        var wrongOrigin = await Send(HttpMethod.Post, "settings", preview.Client.BaseAddress!.GetLeftPart(UriPartial.Authority), new { region = "GB" });
+        Assert.Equal(HttpStatusCode.Forbidden, wrongOrigin.StatusCode);
+        Assert.True((await preview.Api("state")).Json!["local_setup"]!.GetValue<bool>());
+    }
     [Fact]
     public async Task ConcurrentCardActionsPreserveIdentityAndPartialEdits()
     {

@@ -63,7 +63,7 @@ function Connection({ service }: { service: 'tmdb' | 'openai' }) {
       <AccordionDetails>
         {!room.local_setup ? (
           <Typography variant="body2" color="text.secondary">
-            Open App Manager on this PC to change API credentials.
+            Open Screening Room at 127.0.0.1 on this PC to change API credentials.
           </Typography>
         ) : (
           <form

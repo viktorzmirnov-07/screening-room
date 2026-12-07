@@ -1,55 +1,23 @@
-using System.Net;
-using System.Security.Cryptography;
-using System.Text;
-
-internal sealed class HostAccess
+internal sealed class HostAccess(bool preview, PrivateListener listener)
 {
-    readonly byte[]? hubKey;
-    readonly string hubRoot;
-    readonly int port;
-    readonly int hubPort;
-    public bool IsPreview => hubKey is null;
-
-    public HostAccess(bool managed, string hubRoot, int port, string? keyFile, int hubPort)
-    {
-        this.hubRoot = hubRoot;
-        this.hubPort = hubPort;
-        this.port = port;
-        if (!managed) return;
-        hubKey = Encoding.UTF8.GetBytes(File.ReadAllText(keyFile ?? Path.Combine(hubRoot, "internal.key")).Trim());
-        if (hubKey.Length == 0) throw new InvalidDataException("App Manager's internal key is missing.");
-    }
-
-    public bool LocalSetup(HttpRequest request)
-    {
-        var host = request.Headers["X-Screening-Hub-Host"].ToString();
-        return IsPreview || host == $"127.0.0.1:{hubPort}" || host == $"localhost:{hubPort}";
-    }
+    public bool IsPreview => preview;
+    public bool LocalSetup(HttpRequest request) => listener.IsLocal(request.HttpContext);
 
     public async Task Authenticate(HttpContext ctx, RequestDelegate next)
     {
-        var req = ctx.Request;
-        if (req.Host.Host is not ("127.0.0.1" or "localhost") || req.Host.Port != port ||
-            ctx.Connection.RemoteIpAddress is not { } ip || !IPAddress.IsLoopback(ip))
+        if (!listener.Allows(ctx))
         {
             ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
             return;
         }
-        if (hubKey is null)
+        if (ctx.Request.Path == "/health" && HttpMethods.IsGet(ctx.Request.Method))
         {
-            await PreviewHost.Authenticate(ctx, next, hubRoot, hubPort);
+            await ctx.Response.WriteAsJsonAsync(new { ok = true, app = preview ? "screening-room-preview" : "screening-room" });
             return;
         }
-        var supplied = Encoding.UTF8.GetBytes(req.Headers["X-Hub-Internal-Key"].ToString());
-        if (!CryptographicOperations.FixedTimeEquals(supplied, hubKey) ||
-            (req.Method is not ("GET" or "HEAD") && req.Headers.Origin.ToString() != $"http://127.0.0.1:{port}"))
+        if (!ctx.Request.PathBase.HasValue && ctx.Request.Path == "/")
         {
-            ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
-            return;
-        }
-        if (req.Path == "/health" && HttpMethods.IsGet(req.Method))
-        {
-            await ctx.Response.WriteAsJsonAsync(new { ok = true, app = "screening-room" });
+            ctx.Response.Redirect("/screening/");
             return;
         }
         await next(ctx);

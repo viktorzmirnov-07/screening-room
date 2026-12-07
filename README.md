@@ -1,6 +1,14 @@
 # Screening Room
 
-Windows media library for App Manager. The ASP.NET Core server hosts the React client under `/screening/`. The optional Rezka metadata lookup uses Playwright with Microsoft Edge.
+Standalone Windows media library. The ASP.NET Core server hosts the React client under `/screening/`. The optional Rezka metadata lookup uses Playwright with Microsoft Edge.
+
+## Set up Screening Room
+
+Open **Screening Room** from the Windows Start menu or App Manager. You can start tracking titles immediately. For optional provider connections, open Settings on the PC that runs Screening Room. Credential changes are available at its local address. [Open Settings on this PC](http://127.0.0.1:8095/screening/settings/)
+
+- **Movie and TV details.** Under **Connections → The Movie Database**, paste your TMDB **API Read Access Token** and select **Connect**. Screening Room verifies the token with TMDB and starts looking up missing details. **Manage keys** opens your TMDB account’s API settings.
+- **AI picks and release research.** Under **Connections → OpenAI**, enter your **OpenAI API key** and select **Connect**. **Manage keys** opens the OpenAI API keys page. **Connected** means the app has a saved key. OpenAI checks it when you run a recommendation or release search. Use **Replace** to update a saved credential.
+- **Start your library.** Choose **Add title**, search for a movie or series, select the match and its **Watch status**, then choose **Add to library**. For a dated list you already have, open **Settings → Import watch history**, paste it into **Dated viewing list** and choose **Import history**. Screening Room tracks these entries without requiring a folder of video files.
 
 ## Build and test
 
@@ -17,10 +25,12 @@ npm.cmd ci --omit=dev --prefix publish
 
 The last step installs the browser helper's dependency into the publish directory. Install Microsoft Edge on the Windows machine if you want to use Rezka checks.
 
-## Run through App Manager
+## Run independently
 
-Point the manager at the published directory and run `dotnet ScreeningRoom.dll --Managed true`. By default it uses the manager's private key from `%LOCALAPPDATA%\AppManager\internal.key`. Use `--HubRoot "<manager-state-directory>"` or `APP_MANAGER_DATA_DIR` for other locations. `APP_MANAGER_KEY_FILE` selects a specific key file. The service listens on loopback port 8095 by default. Open the app through the manager so it can supply the internal request header.
+In the published directory, run `dotnet ScreeningRoom.dll` and open [Screening Room on this PC](http://127.0.0.1:8095/screening/). App Manager can launch the same app. Screening Room has no separate account and does not need a running manager. Its default listener is loopback only.
 
-A new managed installation creates an empty library in `%LOCALAPPDATA%\ScreeningRoom\data`. To use an existing library, pass `--DataDir "<library-directory>"`. Older launch registrations with a library beside the content root retain that location. The library, IMDb cache, artwork and connection settings live in the data directory. Add provider credentials through Settings on the same Windows account. Windows protects stored credentials for that account.
+A fresh installation creates its own library in `%LOCALAPPDATA%\ScreeningRoom\data`. Use `--DataDir "<library-directory>"` for an existing library. Older installations with a library in the content root retain that location. The library, IMDb cache, artwork and encrypted connections all live in the data directory. Add or change provider credentials in Settings from the direct loopback URL on the same Windows account.
 
-For a separate local preview, run `.\Start-Preview.ps1` with App Manager sign-in available. Its default port is 8105. The preview uses its own data directory. New previews start empty. You can explicitly pass `--PreviewSource "<library-directory>"` to the server when an initial snapshot is wanted. A snapshot may include local credentials and artwork, so use a private target directory.
+To share with your own tailnet, set `--ProxyPort <separate-loopback-port> --PrivateOrigin https://<device>.<tailnet>.ts.net:<external-port>` and configure a **private** Tailscale Serve HTTPS endpoint to that second loopback port. Tailnet devices can use the library and research tools. Credential changes require the direct local URL. Use Tailscale access controls to choose who can reach the endpoint.
+
+For a separate preview, run `.\Start-Preview.ps1`. It uses its own data directory and port 8105. New previews start empty. Explicitly pass `--PreviewSource "<library-directory>"` to seed an initial snapshot. A snapshot can include encrypted connection settings and artwork, so use a private target directory.

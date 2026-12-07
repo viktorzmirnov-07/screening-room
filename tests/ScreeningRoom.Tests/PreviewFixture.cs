@@ -2,8 +2,6 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
 using System.Net.Sockets;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json.Nodes;
 using Microsoft.Data.Sqlite;
 using Xunit;
@@ -12,8 +10,6 @@ namespace ScreeningRoom.Tests;
 
 public sealed class PreviewFixture : IAsyncLifetime
 {
-    private const string Session = "screening-room-test-session";
-    public const int HubPort = 18092;
     private readonly string root = Directory.CreateTempSubdirectory("screening-tests-").FullName;
     private readonly Process child = new();
     private Task<string>? output;
@@ -22,13 +18,13 @@ public sealed class PreviewFixture : IAsyncLifetime
 
     private string Source => Path.Combine(root, "source");
     private string Snapshot => Path.Combine(root, "preview");
-    private string Hub => Path.Combine(root, "hub");
+    public const string PrivateOrigin = "https://fixture.example.ts.net:8445";
+    public Uri ProxyAddress { get; private set; } = null!;
     public HttpClient Client { get; } = new(new HttpClientHandler { UseCookies = false });
 
     public async Task InitializeAsync()
     {
         Directory.CreateDirectory(Path.Combine(Source, "client", "dist"));
-        Directory.CreateDirectory(Hub);
         File.WriteAllText(Path.Combine(Source, "client", "dist", "index.html"), "<title>Synthetic Screening Room</title>");
         File.WriteAllText(Path.Combine(Source, "aliases.txt"), "Тест|Fixture Test");
         Execute(Source, "library.sqlite", """
@@ -53,16 +49,14 @@ public sealed class PreviewFixture : IAsyncLifetime
                 (3,'Fixture Three','tv|fixture three|','tv','watching',8);
             """);
         Execute(Source, "imdb.sqlite", "CREATE TABLE fixture(id INTEGER)");
-        Execute(Hub, "auth.sqlite", """
-            CREATE TABLE sessions(token TEXT PRIMARY KEY, expires REAL);
-            CREATE TABLE settings(key TEXT PRIMARY KEY, value TEXT);
-            INSERT INTO sessions VALUES($token, unixepoch()+3600);
-            INSERT INTO settings VALUES('must_change','0');
-            """, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(Session))));
-
         using var socket = new TcpListener(IPAddress.Loopback, 0);
         socket.Start();
         var port = ((IPEndPoint)socket.LocalEndpoint).Port;
+        using var proxySocket = new TcpListener(IPAddress.Loopback, 0);
+        proxySocket.Start();
+        var proxyPort = ((IPEndPoint)proxySocket.LocalEndpoint).Port;
+        ProxyAddress = new Uri($"http://127.0.0.1:{proxyPort}");
+        proxySocket.Stop();
         socket.Stop();
         Client.BaseAddress = new Uri($"http://127.0.0.1:{port}");
         Client.Timeout = TimeSpan.FromSeconds(15);
@@ -79,11 +73,11 @@ public sealed class PreviewFixture : IAsyncLifetime
         foreach (var arg in new[] {
             "exec", "--runtimeconfig", Path.ChangeExtension(testAssembly, ".runtimeconfig.json"),
             "--depsfile", Path.ChangeExtension(testAssembly, ".deps.json"), typeof(RoomDb).Assembly.Location,
-            "--contentRoot", Source, "--PreviewSource", Source, "--DataDir", Snapshot, "--HubRoot", Hub, "--PreviewPort", port.ToString()
+            "--contentRoot", Source, "--PreviewSource", Source, "--DataDir", Snapshot, "--PreviewPort", port.ToString(),
+            "--ProxyPort", proxyPort.ToString(), "--PrivateOrigin", PrivateOrigin
         }) child.StartInfo.ArgumentList.Add(arg);
         child.StartInfo.Environment.Remove("OPENAI_API_KEY");
         child.StartInfo.Environment.Remove("TMDB_READ_TOKEN");
-        child.StartInfo.Environment["APP_MANAGER_PORT"] = HubPort.ToString();
         started = child.Start();
         output = child.StandardOutput.ReadToEndAsync();
         errors = child.StandardError.ReadToEndAsync();
@@ -104,7 +98,7 @@ public sealed class PreviewFixture : IAsyncLifetime
         throw new TimeoutException("The fixture host did not become ready.");
     }
 
-    private static void Execute(string folder, string file, string sql, string? token = null)
+    private static void Execute(string folder, string file, string sql)
     {
         using var db = new SqliteConnection(new SqliteConnectionStringBuilder {
             DataSource = Path.Combine(folder, file), Pooling = false
@@ -112,7 +106,6 @@ public sealed class PreviewFixture : IAsyncLifetime
         db.Open();
         using var command = db.CreateCommand();
         command.CommandText = sql;
-        if (token is not null) command.Parameters.AddWithValue("$token", token);
         command.ExecuteNonQuery();
     }
 
@@ -128,11 +121,10 @@ public sealed class PreviewFixture : IAsyncLifetime
     }
 
     public async Task<(HttpStatusCode Code, JsonNode? Json)> Api(
-        string path, HttpMethod? method = null, object? body = null, bool signed = true, string? origin = "same")
+        string path, HttpMethod? method = null, object? body = null, string? origin = "same")
     {
         using var request = new HttpRequestMessage(method ?? HttpMethod.Get, "/screening/api/" + path);
         if (body is not null) request.Content = JsonContent.Create(body);
-        if (signed) request.Headers.Add("Cookie", "hub_session=" + Session);
         if (origin is not null) request.Headers.Add("Origin", origin == "same" ? Client.BaseAddress!.GetLeftPart(UriPartial.Authority) : origin);
         using var result = await Client.SendAsync(request);
         var text = await result.Content.ReadAsStringAsync();
@@ -143,7 +135,6 @@ public sealed class PreviewFixture : IAsyncLifetime
     public async Task<string> Page(string path)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, path);
-        request.Headers.Add("Cookie", "hub_session=" + Session);
         using var response = await Client.SendAsync(request);
         response.EnsureSuccessStatusCode();
         return await response.Content.ReadAsStringAsync();

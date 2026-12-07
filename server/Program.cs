@@ -4,20 +4,23 @@ using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 var root = builder.Environment.ContentRootPath;
-var managed = builder.Configuration.GetValue("Managed", false);
-var port = managed ? builder.Configuration.GetValue("Port", 8095) : builder.Configuration.GetValue("PreviewPort", 8105);
+var preview = builder.Configuration.GetValue("Preview", false) ||
+    builder.Configuration["PreviewPort"] is not null || builder.Configuration["PreviewSource"] is not null;
+var port = preview ? builder.Configuration.GetValue("PreviewPort", 8105) : builder.Configuration.GetValue("Port", 8095);
 var userData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-var data = builder.Configuration["DataDir"] ?? (managed && File.Exists(Path.Combine(root, "library.sqlite"))
-    ? root : Path.Combine(userData, managed ? "ScreeningRoom" : "ScreeningRoomPreview", "data"));
-var hubRoot = builder.Configuration["HubRoot"] ?? builder.Configuration["APP_MANAGER_DATA_DIR"] ??
-    Path.Combine(userData, "AppManager");
-var access = new HostAccess(managed, hubRoot, port, builder.Configuration["APP_MANAGER_KEY_FILE"],
-    builder.Configuration.GetValue("APP_MANAGER_PORT", 8092));
-if (!managed && builder.Configuration["PreviewSource"] is { Length: > 0 } source)
+var data = builder.Configuration["DataDir"] ?? (!preview && File.Exists(Path.Combine(root, "library.sqlite"))
+    ? root : Path.Combine(userData, preview ? "ScreeningRoomPreview" : "ScreeningRoom", "data"));
+var listener = new PrivateListener(port, builder.Configuration.GetValue<int?>("ProxyPort"), builder.Configuration["PrivateOrigin"]);
+var access = new HostAccess(preview, listener);
+if (preview && builder.Configuration["PreviewSource"] is { Length: > 0 } source)
     PreviewHost.Initialize(source, data);
 var room = new RoomDb(data);
 room.Initialize();
-builder.WebHost.ConfigureKestrel(k => { k.Listen(System.Net.IPAddress.Loopback, port); k.Limits.MaxRequestBodySize = 2 * 1024 * 1024; });
+builder.WebHost.ConfigureKestrel(options =>
+{
+    listener.Bind(options);
+    options.Limits.MaxRequestBodySize = 2 * 1024 * 1024;
+});
 builder.Services.AddSingleton(access);
 builder.Services.AddSingleton(room);
 builder.Services.AddSingleton<Vault>();
@@ -52,7 +55,8 @@ app.Use(async (ctx, next) =>
         await ctx.Response.WriteAsJsonAsync(new { error = message });
     }
 });
-var dist = managed ? Path.Combine(AppContext.BaseDirectory, "wwwroot") : Path.Combine(root, "client", "dist");
+var dist = Path.Combine(AppContext.BaseDirectory, "wwwroot");
+if (!File.Exists(Path.Combine(dist, "index.html"))) dist = Path.Combine(root, "client", "dist");
 if (!File.Exists(Path.Combine(dist, "index.html")))
     throw new FileNotFoundException("The built Screening Room client was not found in the static files directory.");
 app.UseStaticFiles(new StaticFileOptions { FileProvider = new PhysicalFileProvider(dist) });

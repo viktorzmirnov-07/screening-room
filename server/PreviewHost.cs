@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using Microsoft.Data.Sqlite;
 
 internal static class PreviewHost
@@ -45,31 +43,5 @@ internal static class PreviewHost
         var db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Mode = mode, Pooling = false }.ToString());
         db.Open();
         return db;
-    }
-
-    public static async Task Authenticate(HttpContext ctx, RequestDelegate next, string hubRoot, int hubPort)
-    {
-        var req = ctx.Request;
-        var host = req.Host;
-        if (req.Path == "/health" && HttpMethods.IsGet(req.Method)) { await ctx.Response.WriteAsJsonAsync(new { ok = true, app = "screening-room-preview" }); return; }
-        var origin = "http://" + host;
-        if (req.Method is not ("GET" or "HEAD") && req.Headers.Origin.ToString() != origin)
-        { ctx.Response.StatusCode = 403; await ctx.Response.WriteAsJsonAsync(new { error = "Open this action in the preview." }); return; }
-        var token = req.Cookies["hub_session"];
-        if (token is { Length: > 0 and <= 128 })
-        {
-            using var auth = Database(Path.Combine(hubRoot, "auth.sqlite"), SqliteOpenMode.ReadOnly);
-            using var cmd = auth.CreateCommand();
-            cmd.CommandText = "SELECT 1 FROM sessions WHERE token=$token AND expires>unixepoch() AND (SELECT value FROM settings WHERE key='must_change')='0'";
-            cmd.Parameters.AddWithValue("$token", Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(token))));
-            if (cmd.ExecuteScalar() != null) { await next(ctx); return; }
-        }
-        ctx.Response.StatusCode = 401;
-        if (req.Path.StartsWithSegments("/api")) await ctx.Response.WriteAsJsonAsync(new { error = "Sign in to App Manager on this PC to open the preview." });
-        else
-        {
-            ctx.Response.ContentType = "text/html; charset=utf-8";
-            await ctx.Response.WriteAsync($"<!doctype html><meta charset=utf-8><title>Screening Room preview</title><body style='font:18px Segoe UI;background:#15171a;color:white;padding:4vw'><h1>Screening Room preview</h1><p>Sign in to App Manager, then reload this page.</p><a style='color:white' href='http://{host.Host}:{hubPort}/' target='_blank' rel='noopener'>Open App Manager</a>");
-        }
     }
 }
