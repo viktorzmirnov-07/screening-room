@@ -1,0 +1,132 @@
+.settings-page .settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(12px, 1.8vw, 28px);
+  margin-top: 18px;
+}
+.settings-layout h2 {
+  margin-bottom: 9px;
+}
+.settings-page .settings-disclosure {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.settings-page .settings-disclosure:before {
+  display: none;
+}
+.settings-page .MuiAccordionSummary-root {
+  padding-inline: 12px;
+  min-height: 49px;
+}
+.settings-page .MuiAccordionSummary-content {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block: 8px;
+  min-width: 0;
+}
+.settings-page .MuiAccordionSummary-content strong {
+  font-size: 0.94rem;
+  line-height: 1.2;
+}
+.settings-service-icon {
+  display: inline-flex;
+  color: #aec7dd;
+  align-self: center;
+  flex: none;
+}
+.settings-page .settings-connection-status {
+  margin-left: auto;
+  margin-right: 7px;
+  color: #aeb8c5;
+  border-color: #4a525e;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+.settings-page .settings-connection-status.connected {
+  color: #9bd8b4;
+  border-color: #3e5b4d;
+  background: #1e3028;
+}
+.settings-page .settings-connection-status .MuiChip-icon {
+  color: inherit;
+  width: 15px;
+}
+.settings-form {
+  display: grid;
+  gap: 12px;
+  padding-top: 5px;
+}
+.settings-form > button {
+  justify-self: start;
+}
+.settings-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.settings-market,
+.settings-catalog {
+  padding: 14px;
+}
+.settings-market {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.settings-market > svg,
+.settings-maintenance-row > svg {
+  color: #aec7dd;
+  width: 21px;
+}
+.settings-market > .MuiAlert-root {
+  grid-column: 1/-1;
+}
+.settings-maintenance-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.settings-catalog .settings-maintenance-row + .settings-maintenance-row,
+.settings-catalog > .MuiAlert-root + .settings-maintenance-row {
+  border-top: 1px solid #343940;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.settings-catalog > .MuiAlert-root,
+.settings-catalog > .MuiLinearProgress-root {
+  margin-top: 9px;
+}
+.settings-catalog .settings-maintenance-row p {
+  font-size: 0.81rem;
+}
+@media (max-width: 1120px) and (min-width: 900px), (max-width: 740px) {
+  .settings-page .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 700px;
+  }
+}
+@media (max-width: 470px) {
+  .settings-maintenance-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 5px 9px;
+  }
+  .settings-maintenance-row > button {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .settings-page .settings-disclosure .MuiAccordionSummary-content {
+    gap: 6px;
+  }
+  .settings-page .settings-connection-status {
+    margin-right: 3px;
+  }
+  .settings-page .settings-connection-status .MuiChip-label {
+    padding-inline: 5px;
+  }
+}

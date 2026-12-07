@@ -1,0 +1,51 @@
+.watch-later-browser .library-heading h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.watch-later-heading-icon {
+  font-size: 0.86em !important;
+  color: var(--status-bookmarked, #cbb8ee);
+}
+
+.watch-later-browser .browse-toolbar {
+  justify-content: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.watch-later-browser .browse-grid .browse-watch-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.watch-later-browser .browse-grid .browse-watch-controls .MuiFormControl-root {
+  min-width: 0;
+}
+
+.watch-later-browser .browse-watch-controls .watched-action {
+  color: var(--status-positive, #8dd5ac);
+  border: 1px solid #426253;
+  border-radius: 6px;
+  width: 30px;
+  height: 29px;
+}
+
+.watch-later-browser .watch-later-empty {
+  display: flex;
+  align-items: start;
+  gap: 0.8rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  max-width: 36rem;
+}
+
+.watch-later-empty > svg {
+  margin-top: 0.12rem;
+  color: var(--status-bookmarked, #cbb8ee);
+}
+
+.watch-later-empty .MuiButton-root {
+  margin-top: 0.65rem;
+}

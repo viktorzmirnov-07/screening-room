@@ -1,0 +1,138 @@
+:root {
+  --status-active: #a3cffa;
+  --status-positive: #8dd5ac;
+  --status-waiting: #edc384;
+  --status-bookmarked: #cbb8ee;
+}
+.poster-art {
+  position: relative;
+  isolation: isolate;
+}
+.poster-art .poster-loading {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  background: #2b3037;
+}
+.poster-art img.poster-image {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.poster-art img.poster-image.is-visible {
+  opacity: 1;
+}
+.MuiIconButton-root.rezka-action {
+  position: relative;
+  min-width: 32px;
+  height: 28px;
+  padding: 3px 4px;
+}
+.rezka-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e9e8;
+  color: #1b3437;
+  border-radius: 3px;
+  padding: 2px 3px;
+  font:
+    750 10px/1.1 'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.25px;
+}
+.rezka-action.is-search {
+  padding-right: 8px;
+}
+.is-search .rezka-mark {
+  background: #cbd4dc;
+  color: #253747;
+}
+.rezka-action .rezka-search-mark {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #20282d;
+  color: white;
+}
+.MuiIconButton-root.watched-action {
+  color: var(--status-positive);
+}
+.MuiIconButton-root.bookmark-action {
+  color: var(--status-bookmarked);
+}
+.page-skeleton {
+  display: grid;
+  gap: 18px;
+}
+.skeleton-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.skeleton-summary > div {
+  width: min(540px, 68%);
+}
+.skeleton-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 12px;
+}
+.skeleton-rows {
+  display: grid;
+  gap: 8px;
+}
+.route-surface {
+  min-width: 0;
+  animation: screen-enter 155ms ease-out both;
+}
+@keyframes screen-enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.screening-sidebar nav .active .MuiListItemIcon-root {
+  color: #a3cffa;
+}
+.screening-sidebar nav .MuiListItemButton-root.active {
+  box-shadow: inset 2px 0 0 #9cbddd;
+}
+.MuiButton-startIcon,
+.MuiButton-endIcon,
+.MuiListItemIcon-root {
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.screening-sidebar nav [data-section='watch-later'] .MuiListItemIcon-root {
+  color: #bcafd4;
+}
+.screening-sidebar nav [data-section='library'] .MuiListItemIcon-root {
+  color: #a1c3b4;
+}
+.screening-sidebar nav [data-section='upcoming'] .MuiListItemIcon-root {
+  color: #a1bed4;
+}
+.screening-sidebar nav [data-section='research'] .MuiListItemIcon-root {
+  color: #b5b7d9;
+}
+.screening-sidebar nav [data-section='taste'] .MuiListItemIcon-root {
+  color: #d5bb90;
+}

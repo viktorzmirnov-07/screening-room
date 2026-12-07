@@ -1,0 +1,246 @@
+.rating-queue {
+  width: min(100%, 56rem);
+  container-type: inline-size;
+}
+.rate-overview,
+.rate-topline,
+.rate-vote-head,
+.rate-history,
+.rate-history > span,
+.rate-format {
+  display: flex;
+  align-items: center;
+}
+.rate-overview,
+.rate-topline,
+.rate-vote-head {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.rate-overview {
+  flex-wrap: wrap;
+  margin-bottom: 0.8rem;
+}
+.rate-overview .MuiToggleButton-root {
+  padding: 0.33rem 0.82rem;
+}
+.rate-progress {
+  min-width: 7.5rem;
+  display: grid;
+  gap: 0.25rem;
+  color: #aebac6;
+}
+.rate-progress strong {
+  color: #e1e8ed;
+}
+.rate-progress .MuiLinearProgress-root {
+  height: 3px;
+  border-radius: 3px;
+  background: #323843;
+}
+.rate-progress .MuiLinearProgress-bar {
+  background: #a9cfc2;
+}
+.rate-title-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8.2rem minmax(0, 1fr);
+  grid-template-areas: 'poster description' 'poster vote';
+  gap: 0.8rem 1.05rem;
+  padding: 0.85rem;
+  background: linear-gradient(135deg, #20252c, #191c20 70%);
+  align-items: start;
+}
+.rate-poster {
+  grid-area: poster;
+  width: 100%;
+  aspect-ratio: 2/3;
+  align-self: center;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.rate-poster > .poster-art {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+.rate-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rate-description {
+  grid-area: description;
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+  animation: rating-enter 170ms ease-out;
+}
+.rate-topline {
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  row-gap: 0;
+}
+.rate-topline .MuiIconButton-root:has(svg[data-testid='DeleteOutlineIcon']) {
+  color: #e5a7a7;
+}
+.rate-format {
+  gap: 0.4rem;
+  color: #b9c5cf;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.rate-format svg {
+  font-size: 1rem;
+  color: #a5bdd2;
+}
+.rate-description h2 {
+  font-size: clamp(1.17rem, 2.6vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.rate-description h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.rate-description h2 a:hover {
+  text-decoration: underline;
+}
+.rate-history {
+  flex-wrap: wrap;
+  gap: 0.25rem 0.7rem;
+  color: #a5b1bf;
+  font-size: 0.76rem;
+}
+.rate-history > span {
+  gap: 0.3rem;
+}
+.rate-history svg {
+  width: 0.88rem;
+  height: 0.88rem;
+}
+.rate-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.rate-vote {
+  grid-area: vote;
+  min-width: 0;
+  border-top: 1px solid #343b42;
+  align-self: end;
+  padding-top: 0.35rem;
+}
+.rate-vote-head {
+  margin-bottom: 0.2rem;
+}
+.rate-vote-head .MuiButton-endIcon {
+  margin-inline: 0.25rem 0;
+}
+.rate-score-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.33rem;
+}
+.rate-score-row .rate-score {
+  min-width: 0;
+  min-height: 35px;
+  padding: 0.2rem 0;
+  color: var(--score-color);
+  background: color-mix(in srgb, var(--score-color) 5%, #1c2026);
+  border-color: color-mix(in srgb, var(--score-color) 32%, #24272c);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.rate-score-row .rate-score:hover {
+  background: color-mix(in srgb, var(--score-color) 14%, #20262d);
+  border-color: var(--score-color);
+}
+.rate-score-row .rate-score:focus-visible {
+  outline: 2px solid var(--score-color);
+  outline-offset: 2px;
+}
+.rate-score-row .rate-score[aria-disabled='true'],
+.rate-vote-head button[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.score-lower {
+  --score-color: #d4b6b2;
+}
+.score-neutral {
+  --score-color: #c3cdd6;
+}
+.score-positive {
+  --score-color: #a7d6bd;
+}
+.score-favorite {
+  --score-color: #a5c9e8;
+}
+.score-standout {
+  --score-color: #edcc86;
+}
+.rate-saving {
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+}
+.rate-complete {
+  display: grid;
+  gap: 0.8rem;
+  justify-items: start;
+  padding: 1.15rem;
+}
+.rate-notice:not(:empty),
+.rating-queue > .MuiAlert-root {
+  margin-top: 0.75rem;
+}
+@container (max-width: 35rem) {
+  .rate-title-card {
+    grid-template-columns: clamp(4.5rem, 25%, 7rem) minmax(0, 1fr);
+    grid-template-areas: 'poster description' 'vote vote';
+    gap: 0.7rem;
+  }
+  .rate-poster {
+    align-self: start;
+  }
+  .rate-overview {
+    gap: 0.4rem 0.8rem;
+  }
+  .rate-progress {
+    min-width: 6rem;
+  }
+}
+@container (max-width: 26rem) {
+  .rate-score-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .rate-score-row .rate-score {
+    min-height: 40px;
+  }
+  .rate-topline {
+    align-items: start;
+  }
+}
+@keyframes rating-enter {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rate-description {
+    animation: none;
+  }
+  .rating-queue .MuiLinearProgress-bar {
+    transition: none;
+  }
+}

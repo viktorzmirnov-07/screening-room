@@ -1,0 +1,279 @@
+.upcoming-page .page-heading {
+  margin-bottom: 0.7rem;
+}
+.up-toolbar,
+.up-coverage,
+.up-coverage > span,
+.up-actions,
+.up-type {
+  display: flex;
+  align-items: center;
+}
+.up-toolbar,
+.up-coverage {
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+.up-toolbar {
+  border-bottom: 1px solid #363b43;
+  padding-bottom: 0.35rem;
+}
+.up-toolbar .MuiSelect-select {
+  padding-block: 0.35rem;
+}
+.up-coverage {
+  margin: 0.65rem 0 1rem;
+  font-size: 0.82rem;
+  color: #adb7c3;
+}
+.up-coverage > span {
+  gap: 0.4rem;
+}
+.up-coverage small {
+  font-size: 0.76rem;
+}
+.up-coverage svg {
+  height: 1rem;
+  width: 1rem;
+  color: #a6b9cf;
+}
+.up-month {
+  margin-block: 1.25rem;
+}
+.up-month > h2 {
+  margin-bottom: 0.6rem;
+}
+.up-month > div + div {
+  margin-top: 0.65rem;
+}
+.up-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.8rem), 1fr));
+  gap: 0.65rem;
+}
+.up-tile.MuiCard-root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 9px;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.up-tile:focus-within,
+.up-tile:hover {
+  border-color: #536475;
+  box-shadow: 0 3px 13px #0004;
+}
+.up-cover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2/3;
+  background: #22262c;
+  overflow: hidden;
+}
+.up-cover > a,
+.up-cover .poster-art {
+  width: 100%;
+  height: 100%;
+  display: grid;
+}
+.up-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.22s ease-out;
+}
+.up-cover:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 33%;
+  background: linear-gradient(transparent, #0a0d11ad);
+  pointer-events: none;
+}
+.up-cover time {
+  position: absolute;
+  z-index: 1;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.4rem;
+  background: #161a20ed;
+  border: 1px solid #49525e;
+  border-radius: 5px;
+  font-size: 0.73rem;
+  font-weight: 650;
+  color: #f0f3f6;
+  pointer-events: none;
+}
+.up-cover time svg,
+.up-type svg {
+  width: 1em;
+  height: 1em;
+}
+.up-tile-copy {
+  padding: 0.52rem 0.6rem;
+  display: grid;
+  gap: 0.25rem;
+}
+.up-type {
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.up-type.film {
+  color: #e5bc80;
+}
+.up-type.season {
+  color: #a9c8eb;
+}
+.up-name {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.07rem;
+}
+.up-name strong {
+  font-size: 0.94rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.up-name strong a {
+  color: inherit;
+  text-decoration: none;
+}
+.up-name strong a:hover {
+  text-decoration: underline;
+}
+.up-name > span {
+  font-size: 0.79rem;
+  line-height: 1.35;
+  color: #aab5c2;
+  overflow-wrap: anywhere;
+}
+.up-episode {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.up-episode > span {
+  font-size: 0.78rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #afcbe8;
+}
+.up-episode > small {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #aab5c2;
+  overflow-wrap: anywhere;
+}
+.up-tile-foot {
+  margin-top: auto;
+  padding: 0.18rem 0.33rem;
+  border-top: 1px solid #31363d;
+}
+.up-actions {
+  gap: 0.04rem;
+  flex-wrap: wrap;
+}
+.up-source.MuiIconButton-root {
+  color: #acbdcf;
+}
+.up-empty {
+  padding: 1rem;
+  border: 1px solid #343a42;
+  border-radius: 8px;
+}
+.up-spinning {
+  animation: up-spin 2s linear infinite;
+}
+@keyframes up-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (hover: hover) {
+  .up-tile:hover .up-cover img {
+    transform: scale(1.025);
+  }
+}
+@media (max-width: 680px) {
+  .up-toolbar .MuiTab-root {
+    padding-inline: 0.6rem;
+  }
+  .up-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.2rem), 1fr));
+  }
+}
+@media (max-width: 350px) {
+  .up-toolbar {
+    gap: 0.35rem;
+  }
+  .up-toolbar .MuiTab-root {
+    min-width: 0;
+    font-size: 0.8rem;
+    padding-inline: 0.45rem;
+  }
+  .up-toolbar .MuiSelect-select {
+    font-size: 0.8rem;
+  }
+  .up-coverage {
+    margin-bottom: 0.6rem;
+  }
+  .up-tile-copy {
+    padding: 0.42rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .up-tile,
+  .up-cover img {
+    transition: none !important;
+  }
+  .up-spinning,
+  .up-placeholders .MuiSkeleton-root {
+    animation: none !important;
+  }
+}
+
+.up-type.episode {
+  color: #a3d5bf;
+}
+.upcoming-page .up-grid {
+  align-items: stretch;
+}
+.up-tile .up-name strong,
+.up-tile .up-episode > small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.up-tile .up-name > span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (min-width: 681px) {
+  .up-tile .up-name strong {
+    min-block-size: 2.6em;
+  }
+}
+.up-tile-copy .up-episode {
+  margin-top: 0.15rem;
+}
+.up-placeholders {
+  display: grid;
+  gap: 0.5rem;
+}
+.up-placeholder-cover.MuiSkeleton-root {
+  height: auto;
+  aspect-ratio: 2/3;
+}

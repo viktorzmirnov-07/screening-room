@@ -1,0 +1,146 @@
+.search-page h1 {
+  overflow-wrap: anywhere;
+}
+.search-page > .MuiAlert-root,
+.search-group,
+.search-empty {
+  margin-top: 1rem;
+}
+.search-group-heading,
+.see-results {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.search-group-heading {
+  margin: 0 0 0.5rem;
+  color: #acbdd3;
+}
+.search-group[data-group='Library'] .search-group-heading {
+  color: #9ed3be;
+}
+.search-group[data-group='Watch Later'] .search-group-heading {
+  color: #cbb7e8;
+}
+.search-group-heading h2 {
+  color: #edf0f3;
+}
+.search-count {
+  background: #293039;
+  color: #bfccd9;
+  padding: 0 0.4rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1rem;
+  font-size: 0.72rem;
+}
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 0.45rem;
+  list-style: none;
+}
+.search-grid > li {
+  min-width: 0;
+}
+.search-row,
+.search-menu li.MuiAutocomplete-option {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.6rem;
+}
+.search-row {
+  height: 100%;
+  padding: 0.45rem 0.65rem !important;
+  border: 1px solid #343b43;
+  border-radius: 7px;
+  background: #191d21;
+}
+.search-row:hover,
+.search-row:focus-visible {
+  background: #252b32;
+  border-color: #586a7d;
+}
+.search-row .search-thumb,
+.search-menu .search-thumb {
+  width: 38px;
+  height: 49px;
+  flex-shrink: 0;
+  color: #a5b3c4;
+  background: #303740;
+}
+.search-page [data-group='People'] .search-thumb {
+  width: 42px;
+  height: 46px;
+}
+.search-copy {
+  display: grid;
+  gap: 0.07rem;
+  min-width: 0;
+  line-height: 1.25;
+  text-align: start;
+}
+.search-copy strong {
+  font-size: 0.92rem;
+  font-weight: 640;
+  overflow-wrap: anywhere;
+}
+.search-copy small,
+.search-alternate {
+  color: #acb8c5;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.search-copy small {
+  color: #99a7b7;
+}
+.search-placeholder > div {
+  flex: 1;
+}
+.search-empty {
+  padding: 0.8rem 0;
+}
+.search-menu.MuiPaper-root {
+  border: 1px solid #3a414b;
+  background: #1a1d22;
+}
+.search-menu .MuiAutocomplete-listbox {
+  padding: 0.15rem 0;
+  max-height: min(66vh, 470px);
+}
+.search-menu-group {
+  padding: 0.4rem 0.75rem 0.1rem;
+  color: #b5c3d2;
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+.search-menu-items {
+  list-style: none;
+  padding: 0;
+}
+.search-menu .MuiAutocomplete-option {
+  padding: 0.4rem 0.75rem;
+  min-height: 0;
+}
+.search-menu .search-thumb {
+  width: 30px;
+  height: 37px;
+}
+.search-menu .search-copy > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.see-results {
+  width: 100%;
+  justify-content: space-between;
+  color: #b8d4ea;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0;
+}
+@media (max-width: 550px) {
+  .search-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

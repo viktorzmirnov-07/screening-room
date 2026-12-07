@@ -1,0 +1,398 @@
+.research-page {
+  container: research / inline-size;
+  --research-secondary: #acb8c5;
+}
+.research-workbench {
+  display: grid;
+  grid-template-columns: clamp(268px, 27%, 365px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 1.4vw, 22px);
+}
+.research-setup,
+.research-output {
+  min-width: 0;
+}
+.research-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 34px;
+  margin: 0 0 7px;
+}
+.research-stamp,
+.research-report-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.research-stamp {
+  font-variant-numeric: tabular-nums;
+}
+.research-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 15px 14px;
+}
+.research-inputs .MuiAccordionSummary-root {
+  min-height: 38px;
+  padding-inline: 12px;
+}
+.research-inputs .MuiAccordionSummary-content {
+  margin-block: 8px;
+}
+.research-inputs .MuiButton-root {
+  min-height: 34px;
+}
+.research-option small,
+.research-title span,
+.research-report-count small,
+.research-row-event {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--research-secondary);
+}
+.research-option small {
+  margin-top: 2px;
+}
+.research-finding-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  align-items: stretch;
+  gap: 10px;
+}
+.research-finding {
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.research-finding-head,
+.research-rezka-row,
+.research-report-tools,
+.research-filters,
+.research-title,
+.research-loading-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.research-finding-head {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.research-title,
+.research-title > div {
+  min-width: 0;
+}
+.research-title a,
+.research-title strong {
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.research-title span {
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.research-title a:hover {
+  text-decoration: underline;
+}
+.research-title :is(img, .research-poster-placeholder) {
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #262c31;
+}
+.research-finding-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.research-source-actions {
+  margin-top: auto;
+}
+.research-source-actions:empty {
+  display: none;
+}
+.research-event {
+  color: var(--research-secondary);
+  overflow-wrap: anywhere;
+}
+.research-event > a {
+  margin-inline-start: 4px;
+}
+.research-summary {
+  overflow-wrap: anywhere;
+}
+.research-status.MuiChip-root {
+  align-self: flex-start;
+  min-height: 22px;
+  height: auto;
+  border-color: currentColor;
+  font-weight: 600;
+  color: #b9c5d2;
+  background: #273039;
+}
+.research-status .MuiChip-label {
+  padding-inline: 7px;
+  font-size: 0.71rem;
+}
+.research-status[data-status='confirmed'],
+.research-status[data-status='released'] {
+  color: #9cdbb7;
+  background: #1e3028;
+}
+.research-status[data-status='announced'],
+.research-status[data-status='update'] {
+  color: #a1cdf3;
+  background: #203141;
+}
+.research-status[data-status='unconfirmed'] {
+  color: #e7c18c;
+  background: #352c21;
+}
+.research-status[data-status='ended'] {
+  color: #c8b8e4;
+  background: #302a39;
+}
+.research-availability {
+  margin-top: 14px;
+  padding: 14px 16px;
+}
+.research-availability h3 {
+  margin-bottom: 6px;
+}
+.research-rezka-row {
+  justify-content: space-between;
+  padding-block: 10px;
+}
+.research-rezka-row + .research-rezka-row {
+  border-top: 1px solid #343940;
+}
+.research-rezka-row:last-child {
+  padding-bottom: 1px;
+}
+.research-report-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.research-report-count {
+  gap: 9px;
+  font-size: 0.9rem;
+}
+.research-report-count svg {
+  color: #9cdbb7;
+}
+.research-filters {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.research-report-group.MuiAccordion-root {
+  margin: 0 0 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.research-report-group.MuiAccordion-root:before {
+  display: none;
+}
+.research-report-group > .MuiAccordion-heading .MuiAccordionSummary-root {
+  min-height: 45px;
+  padding-inline: 14px;
+}
+.research-report-group .MuiAccordionSummary-content {
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.research-report-group .MuiAccordionSummary-content .MuiChip-root {
+  height: 20px;
+  color: #c6d0db;
+  background: #30363d;
+}
+.research-report-group > .MuiCollapse-root .MuiAccordionDetails-root {
+  padding: 0;
+}
+.research-table {
+  table-layout: fixed;
+  text-align: left;
+}
+.research-table th,
+.research-table td {
+  padding: 8px 12px;
+}
+.research-table thead th {
+  color: var(--research-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #1e2329;
+  line-height: 1.35;
+  border-block: 1px solid #343940;
+}
+.research-table thead th:nth-child(2) {
+  width: 24%;
+}
+.research-table thead th:nth-child(3) {
+  width: 18%;
+}
+.research-table thead th:last-child {
+  width: 68px;
+}
+.research-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.research-data-row:hover,
+.research-data-row[data-open='true'] {
+  background: #1e2329;
+}
+.research-data-row .research-title :is(img, .research-poster-placeholder) {
+  width: 29px;
+  height: 40px;
+}
+.research-name-cell {
+  font-weight: 600;
+}
+.research-row-event {
+  margin-top: 1px;
+}
+.research-date-cell time {
+  font-variant-numeric: tabular-nums;
+}
+.research-undated {
+  color: var(--research-secondary);
+}
+.research-table .research-toggle-cell {
+  text-align: right;
+}
+.research-chevron {
+  transition: transform 180ms ease;
+}
+.research-data-row[data-open='true'] .research-chevron {
+  transform: rotate(180deg);
+}
+.research-detail-row .MuiTableCell-root {
+  padding: 12px 20px 13px 52px;
+  background: #161a1e;
+}
+.research-detail-row .research-finding-body {
+  max-width: 90ch;
+  gap: 6px;
+}
+.research-loading-table {
+  display: grid;
+  gap: 3px;
+}
+.research-loading-item {
+  min-width: 0;
+  padding: 14px;
+  gap: 12px;
+}
+.research-loading-item > div {
+  flex: 1;
+}
+@container research (max-width: 760px) {
+  .research-workbench {
+    grid-template-columns: 1fr;
+  }
+  .research-finding-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  }
+}
+@container research (max-width: 610px) {
+  .research-page > .page-heading {
+    align-items: flex-start;
+  }
+  .research-report-tools {
+    align-items: flex-start;
+  }
+  .research-filters {
+    width: 100%;
+  }
+  .research-filters > :first-child {
+    flex: 1;
+    min-width: 100px;
+  }
+  .research-table,
+  .research-table tbody {
+    display: block;
+  }
+  .research-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .research-data-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 36px;
+    align-items: center;
+    gap: 5px 8px;
+    padding: 10px 8px 10px 12px;
+    border-top: 1px solid #343940;
+  }
+  .research-data-row > .MuiTableCell-root {
+    border: none;
+    padding: 0;
+    display: block;
+    min-width: 0;
+  }
+  .research-data-row .research-name-cell {
+    grid-column: 1/3;
+  }
+  .research-data-row .research-title :is(img, .research-poster-placeholder) {
+    display: none;
+  }
+  .research-data-row .research-date-cell {
+    grid-row: 2;
+    grid-column: 1/2;
+    font-size: 0.78rem;
+    max-width: 43vw;
+  }
+  .research-data-row .research-status-cell {
+    grid-row: 2;
+    grid-column: 2/3;
+  }
+  .research-data-row .research-toggle-cell {
+    grid-row: 1/3;
+    grid-column: 3;
+    align-self: center;
+  }
+  .research-detail-row,
+  .research-detail-row .MuiTableCell-root {
+    display: block;
+  }
+  .research-detail-row .MuiTableCell-root {
+    padding: 10px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-chevron {
+    transition: none;
+  }
+  .research-page .MuiSkeleton-root {
+    animation: none;
+  }
+}
+
+.research-title .research-poster-placeholder {
+  width: 36px;
+  height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #242a31;
+  color: #8190a3;
+  margin: 0;
+  flex-shrink: 0;
+}
+.research-data-row .research-title .research-poster-placeholder {
+  width: 29px;
+  height: 40px;
+}

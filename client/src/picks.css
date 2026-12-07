@@ -1,0 +1,202 @@
+.picks-toolbar,
+.pick-group-heading,
+.pick-meta,
+.pick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.picks-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.picks-toolbar .MuiButton-root {
+  flex-shrink: 0;
+}
+.picks-notice:not(:empty) {
+  margin: 0.5rem 0;
+}
+.pick-group {
+  margin-top: 1.4rem;
+}
+.pick-group-heading {
+  margin-bottom: 0.65rem;
+}
+.pick-group-heading > svg {
+  color: #a8bed2;
+}
+.pick-group-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #323940;
+  margin-inline-start: 0.4rem;
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  gap: 0.75rem;
+}
+.pick-card.MuiCard-root {
+  display: grid;
+  grid-template-columns: 5.8rem minmax(0, 1fr);
+  grid-template-rows: min-content 1fr auto auto;
+  column-gap: 0.9rem;
+  row-gap: 0.55rem;
+  align-content: start;
+  padding: 0.8rem;
+  border-color: #343a42;
+  background: linear-gradient(120deg, #20252a, #191c20 65%);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pick-card:focus-within {
+  border-color: #859eb4;
+}
+@media (hover: hover) {
+  .pick-card.MuiCard-root:hover {
+    border-color: #52606b;
+    box-shadow: 0 4px 14px #0003;
+  }
+}
+.pick-cover {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: start;
+  aspect-ratio: 2/3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.pick-cover > a {
+  display: block;
+  height: 100%;
+}
+.pick-cover .poster-art {
+  height: 100%;
+  aspect-ratio: 2/3;
+}
+.pick-info,
+.pick-summary {
+  min-width: 0;
+  grid-column: 2;
+}
+.pick-info {
+  grid-row: 1;
+  align-self: start;
+}
+.pick-info h3 {
+  line-height: 1.22;
+  font-size: 1.08rem;
+  margin: 0.3rem 0 0.15rem;
+}
+.pick-info a,
+.pick-basis a {
+  text-decoration: none;
+}
+.pick-info a:hover,
+.pick-basis a:hover {
+  text-decoration: underline;
+}
+.pick-meta {
+  color: #b4c7d8;
+  font-size: 0.77rem;
+  gap: 0.35rem;
+  line-height: 1.35;
+}
+.pick-meta svg {
+  font-size: 1rem;
+}
+.pick-info .pick-alias {
+  color: #b3bdc9;
+  font-size: 0.81rem;
+  line-height: 1.35;
+}
+.pick-card .pick-summary {
+  grid-row: 2;
+  margin: 0;
+  color: #d3d9df;
+  line-height: 1.45;
+}
+.pick-basis,
+.pick-actions {
+  grid-column: 1 / -1;
+}
+.pick-basis {
+  grid-row: 3;
+}
+.pick-basis ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+}
+.pick-basis li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+.pick-basis li > a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pick-basis small {
+  display: block;
+  color: #aab5c3;
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+.pick-basis .MuiIconButton-root {
+  width: 28px;
+  height: 28px;
+}
+.pick-actions {
+  grid-row: 4;
+  align-self: end;
+  gap: 0.2rem;
+  border-top: 1px solid #333a42;
+  padding-top: 0.4rem;
+}
+.pick-actions > :last-child {
+  margin-inline-start: auto;
+}
+.pick-actions > button:last-of-type {
+  color: #d6a6a5;
+}
+.pick-skeleton .MuiSkeleton-root {
+  transform: none;
+}
+@media (max-width: 500px) {
+  .pick-card.MuiCard-root {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: 0.6rem;
+  }
+  .pick-cover {
+    grid-row: 1;
+  }
+  .pick-info {
+    align-self: center;
+  }
+  .pick-card .pick-summary {
+    grid-column: 1 / -1;
+  }
+  .pick-actions .MuiIconButton-root {
+    min-height: 34px;
+    min-width: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick-card,
+  .pick-skeleton .MuiSkeleton-root {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,297 @@
+.browse-title {
+  --detail-edge: #323940;
+  --detail-faint: #aab5c4;
+}
+.browse-title .browse-title-hero {
+  padding: clamp(0.7rem, 1.6vw, 1.15rem);
+  gap: clamp(0.7rem, 1.6vw, 1.3rem);
+  background: linear-gradient(125deg, #222931 0, #1a1e23 38%, #171a1f 100%);
+  border: 1px solid var(--detail-edge);
+  border-radius: 12px;
+}
+.browse-title .browse-hero-art {
+  box-shadow: 0 3px 13px #0007;
+}
+.browse-title .browse-title-info {
+  align-self: center;
+}
+.browse-title .browse-title-heading {
+  align-items: baseline;
+}
+.browse-title .browse-title-heading .MuiChip-root {
+  align-self: center;
+}
+.browse-title .browse-title-heading .MuiTypography-body2 {
+  font-size: 0.97rem;
+}
+.browse-title .detail-summary {
+  max-width: 100ch;
+  line-height: 1.55;
+}
+.detail-watch-choice,
+.detail-imdb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.browse-title .detail-watch-choice {
+  color: var(--detail-faint);
+}
+.browse-title .browse-detail-controls {
+  column-gap: 0.85rem;
+  row-gap: 0.45rem;
+}
+.browse-title .browse-detail-controls strong {
+  color: #edf0f3;
+}
+.browse-title .detail-actions {
+  gap: 0.2rem 0.35rem;
+}
+.detail-imdb {
+  min-height: 30px;
+  padding-right: 0.5rem;
+}
+.detail-imdb small {
+  color: var(--detail-faint);
+  font-size: 0.75rem;
+}
+.detail-imdb a {
+  color: inherit;
+}
+.imdb-wordmark {
+  color: #17191c;
+  background: #e8bf57;
+  padding: 0.08rem 0.28rem;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: -0.025em;
+}
+.detail-actions .detail-rating-star {
+  color: #e8bf57;
+}
+.browse-title .browse-facts {
+  padding: 0.68rem 0.12rem;
+  border-block-end: 1px solid var(--detail-edge);
+  column-gap: 1.25rem;
+  margin: 0 0 0.15rem;
+}
+.browse-title .browse-facts dt {
+  color: var(--detail-faint);
+  opacity: 1;
+}
+.browse-title .browse-section {
+  margin-top: 1.25rem;
+}
+.detail-progress {
+  max-width: 64rem;
+}
+.detail-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.detail-progress-body {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--detail-edge);
+  border-radius: 8px;
+  background: #191d22;
+}
+.detail-progress-summary span {
+  color: var(--detail-faint);
+}
+.detail-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
+  margin: 0.4rem 0;
+}
+.detail-next > div,
+.detail-next dt,
+.detail-next dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.detail-next > div {
+  flex-wrap: wrap;
+}
+.detail-next dt {
+  font-size: 0.77rem;
+  color: var(--detail-faint);
+}
+.detail-next dt svg {
+  font-size: 1rem;
+  color: #a4c3e6;
+}
+.detail-next dd {
+  margin: 0;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.detail-next time {
+  color: var(--detail-faint);
+}
+.detail-data-source.MuiTypography-root {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+}
+.browse-title .detail-season-breakdown {
+  margin-top: 0.6rem;
+  background: #171a1e;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.detail-season-breakdown .MuiAccordionSummary-content {
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.season-count {
+  color: var(--detail-faint);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+.detail-season-breakdown .MuiTableContainer-root {
+  overscroll-behavior-x: contain;
+}
+.detail-season-breakdown .MuiTableCell-root {
+  padding: 0.36rem clamp(0.35rem, 1.2vw, 0.8rem);
+  line-height: 1.25;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+.detail-season-breakdown .MuiTableCell-head {
+  color: var(--detail-faint);
+  font-size: 0.71rem;
+  background: #1d2228;
+}
+.detail-season-breakdown tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.season-watch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+}
+.season-watch span {
+  min-width: 4.25em;
+  white-space: nowrap;
+}
+.season-watch small {
+  color: var(--detail-faint);
+  font-size: inherit;
+}
+.season-watch .MuiLinearProgress-root {
+  width: clamp(28px, 9vw, 110px);
+  height: 4px;
+  border-radius: 4px;
+}
+.browse-title .browse-episodes {
+  list-style: none;
+  padding: 0;
+}
+.browse-title .browse-episodes li {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr) auto 1rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--detail-edge);
+  font-size: 0.84rem;
+}
+.browse-title .browse-episodes li:first-child {
+  border-top: 0;
+}
+.browse-episodes time {
+  color: var(--detail-faint);
+  font-size: 0.75rem;
+}
+.browse-episodes .detail-seen {
+  display: block;
+  font-size: 1rem;
+  color: #86c9a9;
+}
+.detail-episode-skeleton {
+  padding: 0.2rem;
+}
+.browse-title .detail-cast-placeholder {
+  display: grid !important;
+  place-content: center;
+  background: #252c34;
+  color: #9aabc2;
+}
+.browse-title .detail-cast-placeholder svg {
+  font-size: 2.3rem;
+}
+.browse-title .browse-cast-grid .MuiCard-root {
+  border-color: var(--detail-edge);
+}
+.browse-title .browse-cast-copy a {
+  text-decoration: none;
+  color: inherit;
+}
+.browse-title .browse-cast-copy a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .browse-title .browse-title-hero {
+    grid-template-columns: 4.4rem minmax(0, 1fr);
+    gap: 0.55rem 0.65rem;
+  }
+  .browse-title .browse-title-heading {
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 0.28rem;
+  }
+  .browse-title .browse-title-heading .MuiChip-root {
+    align-self: start;
+  }
+  .browse-title .detail-imdb small {
+    font-size: 0.69rem;
+  }
+  .detail-progress-body {
+    padding: 0.55rem 0.6rem;
+  }
+  .browse-title .detail-season-breakdown .MuiTableCell-root {
+    padding: 0.35rem 0.2rem;
+    font-size: 0.75rem;
+  }
+  .detail-season-breakdown .MuiTableCell-head {
+    white-space: normal;
+  }
+  .season-watch .MuiLinearProgress-root {
+    width: 32px;
+  }
+  .browse-title .browse-episodes li {
+    gap: 0.3rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .browse-title {
+    animation: reveal-detail 0.18s ease-out;
+  }
+  @keyframes reveal-detail {
+    from {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-episode-skeleton .MuiSkeleton-root,
+  .detail-skeleton .MuiSkeleton-root {
+    animation: none;
+  }
+}

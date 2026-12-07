@@ -1,0 +1,654 @@
+{
+  "GUIDES": {
+    "stargate": {
+      "mode": "Recommended story order",
+      "intro": "Start with the 1994 film. The last three seasons of SG-1 overlap the first three seasons of Atlantis. This guide groups them by season and puts the films around the relevant crossovers.",
+      "source": [
+        "GateWorld’s episode-by-episode order",
+        "https://www.gateworld.net/news/2024/09/optimized-stargate-watch-order/"
+      ],
+      "sections": [
+        [
+          "The beginning",
+          [
+            [
+              "movie",
+              1994,
+              "Stargate",
+              "The original feature film."
+            ],
+            [
+              "tv",
+              1997,
+              "Stargate SG-1",
+              "Seasons 1–7."
+            ]
+          ]
+        ],
+        [
+          "SG-1 and Atlantis overlap",
+          [
+            [
+              "tv",
+              1997,
+              "Stargate SG-1",
+              "Season 8 alongside Atlantis season 1. Start SG-1’s opening two-parter before the Atlantis premiere."
+            ],
+            [
+              "tv",
+              2004,
+              "Stargate Atlantis",
+              "Season 1, then season 2 alongside SG-1 season 9."
+            ],
+            [
+              "tv",
+              1997,
+              "Stargate SG-1",
+              "Season 10 alongside Atlantis season 3."
+            ],
+            [
+              "movie",
+              2008,
+              "Stargate: The Ark of Truth",
+              "Watch after SG-1’s finale, before Atlantis season 4."
+            ]
+          ]
+        ],
+        [
+          "Finish Atlantis, then Universe",
+          [
+            [
+              "tv",
+              2004,
+              "Stargate Atlantis",
+              "Season 4 and the season 5 premiere, “Search and Rescue.”"
+            ],
+            [
+              "movie",
+              2008,
+              "Stargate: Continuum",
+              "Watch after “Search and Rescue.”"
+            ],
+            [
+              "tv",
+              2004,
+              "Stargate Atlantis",
+              "Finish season 5."
+            ],
+            [
+              "tv",
+              2009,
+              "Stargate Universe",
+              "Seasons 1–2."
+            ]
+          ]
+        ],
+        [
+          "Optional additions",
+          [
+            [
+              "tv",
+              2018,
+              "Stargate Origins",
+              "A prequel. You can watch it after the main series."
+            ],
+            [
+              "tv",
+              2002,
+              "Stargate Infinity",
+              "A standalone animated series outside the main continuity."
+            ]
+          ]
+        ]
+      ]
+    },
+    "star-trek": {
+      "mode": "Story order",
+      "intro": "The Prime timeline is grouped by era. The 2009 films follow the separate Kelvin timeline. For a first watch, release order preserves when characters and ideas were introduced.",
+      "source": [
+        "Star Trek’s official chronological guide",
+        "https://www.startrek.com/en-un/gallery/how-to-watch-every-star-trek-series-and-movie-in-the-right-order"
+      ],
+      "sections": [
+        [
+          "Prime timeline · early Starfleet",
+          [
+            [
+              "tv",
+              2001,
+              "Star Trek: Enterprise",
+              ""
+            ],
+            [
+              "tv",
+              2017,
+              "Star Trek: Discovery",
+              "Seasons 1–2. Return to seasons 3–5 at the end of the Prime timeline."
+            ],
+            [
+              "tv",
+              2018,
+              "Star Trek: Short Treks",
+              "An anthology across multiple eras. Its Discovery-era shorts fit here."
+            ],
+            [
+              "tv",
+              2022,
+              "Star Trek: Strange New Worlds",
+              ""
+            ],
+            [
+              "tv",
+              1966,
+              "Star Trek",
+              "The Original Series."
+            ],
+            [
+              "tv",
+              1973,
+              "Star Trek: The Animated Series",
+              ""
+            ]
+          ]
+        ],
+        [
+          "Prime timeline · the original crew’s films",
+          [
+            [
+              "movie",
+              1979,
+              "Star Trek: The Motion Picture",
+              ""
+            ],
+            [
+              "movie",
+              1982,
+              "Star Trek II: The Wrath of Khan",
+              ""
+            ],
+            [
+              "movie",
+              1984,
+              "Star Trek III: The Search for Spock",
+              ""
+            ],
+            [
+              "movie",
+              1986,
+              "Star Trek IV: The Voyage Home",
+              ""
+            ],
+            [
+              "movie",
+              1989,
+              "Star Trek V: The Final Frontier",
+              ""
+            ],
+            [
+              "movie",
+              1991,
+              "Star Trek VI: The Undiscovered Country",
+              ""
+            ]
+          ]
+        ],
+        [
+          "Prime timeline · the 24th century",
+          [
+            [
+              "movie",
+              2025,
+              "Star Trek: Section 31",
+              ""
+            ],
+            [
+              "tv",
+              1987,
+              "Star Trek: The Next Generation",
+              "Its last two seasons overlap with early Deep Space Nine."
+            ],
+            [
+              "tv",
+              1993,
+              "Star Trek: Deep Space Nine",
+              "Later seasons overlap with Voyager and the first three Next Generation films."
+            ],
+            [
+              "movie",
+              1994,
+              "Star Trek Generations",
+              "Watch after The Next Generation season 7."
+            ],
+            [
+              "tv",
+              1995,
+              "Star Trek: Voyager",
+              "Begins during Deep Space Nine season 3."
+            ],
+            [
+              "movie",
+              1996,
+              "Star Trek: First Contact",
+              "Fits during Deep Space Nine season 5 and Voyager season 3."
+            ],
+            [
+              "movie",
+              1998,
+              "Star Trek: Insurrection",
+              "Fits during Deep Space Nine season 7 and Voyager season 5."
+            ],
+            [
+              "movie",
+              2002,
+              "Star Trek: Nemesis",
+              "Watch after Voyager."
+            ],
+            [
+              "tv",
+              2020,
+              "Star Trek: Lower Decks",
+              ""
+            ],
+            [
+              "tv",
+              2021,
+              "Star Trek: Prodigy",
+              ""
+            ],
+            [
+              "tv",
+              2020,
+              "Star Trek: Picard",
+              ""
+            ]
+          ]
+        ],
+        [
+          "Prime timeline · the 32nd century",
+          [
+            [
+              "tv",
+              2017,
+              "Star Trek: Discovery",
+              "Seasons 3–5."
+            ],
+            [
+              "tv",
+              2026,
+              "Star Trek: Starfleet Academy",
+              "Watch after Discovery season 5."
+            ]
+          ]
+        ],
+        [
+          "Kelvin timeline · alternate film series",
+          [
+            [
+              "movie",
+              2009,
+              "Star Trek",
+              ""
+            ],
+            [
+              "movie",
+              2013,
+              "Star Trek Into Darkness",
+              ""
+            ],
+            [
+              "movie",
+              2016,
+              "Star Trek Beyond",
+              ""
+            ]
+          ]
+        ]
+      ]
+    },
+    "star-wars": {
+      "mode": "Story order",
+      "intro": "Use release order for a first watch if you want to preserve the original reveals. This story order groups the main films and series by era. Anthologies and standalone specials can span different parts of the timeline.",
+      "source": [
+        "Official Star Wars watch guide",
+        "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+      ],
+      "sections": [
+        [
+          "High Republic and fall of the Jedi",
+          [
+            [
+              "tv",
+              2023,
+              "Star Wars: Young Jedi Adventures",
+              ""
+            ],
+            [
+              "tv",
+              2024,
+              "The Acolyte",
+              ""
+            ],
+            [
+              "movie",
+              1999,
+              "Star Wars: Episode I - The Phantom Menace",
+              "Episode I."
+            ],
+            [
+              "movie",
+              2002,
+              "Star Wars: Episode II - Attack of the Clones",
+              "Episode II."
+            ],
+            [
+              "movie",
+              2008,
+              "Star Wars: The Clone Wars",
+              "The animated feature."
+            ],
+            [
+              "tv",
+              2008,
+              "Star Wars: The Clone Wars",
+              "The final arc overlaps with Revenge of the Sith."
+            ],
+            [
+              "movie",
+              2005,
+              "Star Wars: Episode III - Revenge of the Sith",
+              "Episode III."
+            ]
+          ]
+        ],
+        [
+          "The Empire and the Rebellion",
+          [
+            [
+              "tv",
+              2021,
+              "Star Wars: The Bad Batch",
+              ""
+            ],
+            [
+              "tv",
+              2026,
+              "Star Wars: Maul - Shadow Lord",
+              ""
+            ],
+            [
+              "movie",
+              2018,
+              "Solo: A Star Wars Story",
+              ""
+            ],
+            [
+              "tv",
+              2022,
+              "Obi-Wan Kenobi",
+              ""
+            ],
+            [
+              "tv",
+              2022,
+              "Andor",
+              "Andor and Rebels overlap. Both lead into Rogue One."
+            ],
+            [
+              "tv",
+              2014,
+              "Star Wars Rebels",
+              ""
+            ],
+            [
+              "movie",
+              2016,
+              "Rogue One: A Star Wars Story",
+              "Leads directly into A New Hope."
+            ],
+            [
+              "movie",
+              1977,
+              "Star Wars",
+              "Episode IV, A New Hope."
+            ],
+            [
+              "movie",
+              1980,
+              "The Empire Strikes Back",
+              "Episode V."
+            ],
+            [
+              "movie",
+              1983,
+              "Return of the Jedi",
+              "Episode VI."
+            ]
+          ]
+        ],
+        [
+          "The New Republic",
+          [
+            [
+              "tv",
+              2019,
+              "The Mandalorian",
+              "Seasons 1–2, before The Book of Boba Fett."
+            ],
+            [
+              "tv",
+              2021,
+              "The Book of Boba Fett",
+              ""
+            ],
+            [
+              "tv",
+              2019,
+              "The Mandalorian",
+              "Season 3."
+            ],
+            [
+              "tv",
+              2023,
+              "Ahsoka",
+              ""
+            ],
+            [
+              "tv",
+              2024,
+              "Star Wars: Skeleton Crew",
+              ""
+            ],
+            [
+              "movie",
+              2026,
+              "Star Wars: The Mandalorian and Grogu",
+              ""
+            ]
+          ]
+        ],
+        [
+          "The First Order and beyond",
+          [
+            [
+              "tv",
+              2018,
+              "Star Wars Resistance",
+              "Starts before The Force Awakens and continues through part of the sequel era."
+            ],
+            [
+              "movie",
+              2015,
+              "Star Wars: The Force Awakens",
+              "Episode VII."
+            ],
+            [
+              "movie",
+              2017,
+              "Star Wars: The Last Jedi",
+              "Episode VIII."
+            ],
+            [
+              "movie",
+              2019,
+              "Star Wars: The Rise of Skywalker",
+              "Episode IX."
+            ],
+            [
+              "movie",
+              2027,
+              "Star Wars: Starfighter",
+              "A standalone film set after the sequel era."
+            ]
+          ]
+        ]
+      ]
+    },
+    "marvel-mcu": {
+      "mode": "Official timeline",
+      "intro": "Use the MCU timeline for story chronology or the release list for the order in which audiences first saw the films and series.",
+      "source": [
+        "Marvel Studios’ MCU timeline on Disney+",
+        "https://www.disneyplus.com/browse/page-marvel-cinematic-universe-timeline"
+      ],
+      "sections": []
+    }
+  },
+  "OFFICIAL": {
+    "star-trek": [
+      "Official Star Trek catalog",
+      "https://www.startrek.com/where-to-watch"
+    ],
+    "star-wars": [
+      "Official Star Wars watch guide",
+      "https://www.starwars.com/news/star-wars-movies-and-series-guide"
+    ],
+    "stargate": [
+      "Amazon MGM Stargate guide",
+      "https://www.aboutamazon.com/news/entertainment/stargate-franchise-amazon-mgm-studios-prime-video"
+    ],
+    "marvel": [
+      "Marvel screen catalog",
+      "https://www.marvel.com/movies"
+    ],
+    "marvel-mcu": [
+      "Marvel Studios movies",
+      "https://www.marvel.com/movies"
+    ],
+    "marvel-xmen": [
+      "Marvel X-Men",
+      "https://www.marvel.com/teams-and-groups/x-men"
+    ],
+    "marvel-spider-man": [
+      "Marvel Spider-Man",
+      "https://www.marvel.com/characters/spider-man-peter-parker/"
+    ],
+    "marvel-legacy": [
+      "Marvel TV catalog",
+      "https://www.marvel.com/tv-shows"
+    ]
+  },
+  "UNIVERSES": {
+    "hunger-games": [
+      "The Hunger Games",
+      "^the hunger games\\b",
+      [
+        [
+          "movie",
+          "695721"
+        ],
+        [
+          "movie",
+          "1300968"
+        ]
+      ]
+    ],
+    "star-wars": [
+      "Star Wars",
+      "^(star wars\\b|andor$|rogue one\\b|the bad batch$|tales of the jedi$)",
+      []
+    ],
+    "star-trek": [
+      "Star Trek",
+      "^star trek\\b",
+      []
+    ],
+    "game-of-thrones": [
+      "Game of Thrones",
+      "^(game of thrones|house of the dragon|a knight of the seven kingdoms)$",
+      []
+    ],
+    "dexter": [
+      "Dexter",
+      "^dexter(?:$| resurrection$| new blood$| original sin$)",
+      []
+    ],
+    "stargate": [
+      "Stargate",
+      "^stargate\\b",
+      []
+    ],
+    "terminator": [
+      "Terminator",
+      "^(the terminator|terminator\\b)",
+      []
+    ],
+    "avatar-last-airbender": [
+      "Avatar: The Last Airbender",
+      "^(avatar the last airbender|the last airbender|the legend of aang\\b|the legend of korra)$",
+      []
+    ],
+    "marvel": [
+      "Marvel films and series",
+      "(?!)",
+      []
+    ],
+    "marvel-mcu": [
+      "Marvel Cinematic Universe",
+      "(?!)",
+      []
+    ],
+    "marvel-xmen": [
+      "X-Men",
+      "(?!)",
+      []
+    ],
+    "marvel-spider-man": [
+      "Spider-Man & Spider-Verse",
+      "(?!)",
+      []
+    ],
+    "marvel-legacy": [
+      "Other Marvel films and series",
+      "(?!)",
+      []
+    ]
+  },
+  "FEATURED_DIRECTORS": [
+    "alfonso cuaron",
+    "bong joon ho",
+    "christopher nolan",
+    "danny boyle",
+    "david fincher",
+    "david lynch",
+    "denis villeneuve",
+    "ethan coen",
+    "francis ford coppola",
+    "george lucas",
+    "greta gerwig",
+    "guillermo del toro",
+    "guy ritchie",
+    "james cameron",
+    "joel coen",
+    "martin scorsese",
+    "michael mann",
+    "peter jackson",
+    "quentin tarantino",
+    "ridley scott",
+    "robert zemeckis",
+    "stanley kubrick",
+    "steven soderbergh",
+    "steven spielberg",
+    "tim burton",
+    "wes anderson"
+  ]
+}
